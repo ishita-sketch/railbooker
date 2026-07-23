@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+  data:
+    redis:
+      host: localhost
+      port: 6399
+
+app:
+  jwt:
+    secret: test-secret-key-for-unit-tests-only-not-for-production-use-1234567890
+    access-token-expiry-ms: 3600000
+    refresh-token-expiry-ms: 604800000
+  razorpay:
+    key-id: rzp_test_dummy
+    key-secret: dummy_secret
+    webhook-secret: dummy_webhook_secret
